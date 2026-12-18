@@ -107,18 +107,21 @@
         </div>
         <div class="form-row">
           <label class="field"><span>Timeline</span><input id="c-timeline" name="timeline" placeholder="e.g. pilot this quarter" /></label>
+          <label class="field"><span>Region for capture</span><input id="c-region" name="region" placeholder="Where it should be recorded, if it matters" /></label>
+        </div>
+        <div class="form-row">
           <fieldset class="field">
             <legend>Samples</legend>
             <div class="seg"><label><input type="checkbox" name="samples" value="yes" /><span>Send me the sample pack</span></label></div>
           </fieldset>
-        </div>
-        <div class="form-row">
           <label class="field"><span>Name</span><input id="c-name" name="name" autocomplete="name" /></label>
-          <label class="field"><span>Company <i>required</i></span><input id="c-company" name="company" autocomplete="organization" required /></label>
         </div>
         <div class="form-row">
+          <label class="field"><span>Company <i>required</i></span><input id="c-company" name="company" autocomplete="organization" required /></label>
           <label class="field"><span>Role</span><input id="c-role" name="role" autocomplete="organization-title" /></label>
-          <label class="field"><span>Work email <i>required</i></span><input id="c-email" type="email" name="email" autocomplete="email" required /><small class="cat-hint" data-email-hint hidden>A work address helps us reply faster.</small></label>
+        </div>
+        <div class="form-row">
+          <label class="field" style="grid-column:1/-1"><span>Work email <i>required</i></span><input id="c-email" type="email" name="email" autocomplete="email" required /><small class="cat-hint" data-email-hint hidden>A work address helps us reply faster.</small></label>
         </div>
         <div class="form-foot">
           <small>We use this only to reply to your request. Quotes are sent by email.</small>

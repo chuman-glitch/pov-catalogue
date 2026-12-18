@@ -45,7 +45,9 @@
 
     ways: [
       { id: 'WAY-LIB', name: 'From the library', line: 'Existing footage, filtered to your spec.' },
-      { id: 'WAY-CUSTOM', name: 'Capture to order', line: 'Your tasks, captured in parallel on up to 150–200 devices: 2,000–10,000 h a month. Your devices or ours. Paid pilot first.' }
+      { id: 'WAY-CUSTOM', name: 'Capture to order', line: 'Your tasks, captured in parallel on up to 150–200 devices: 2,000–10,000 h a month. Your devices or ours. Paid pilot first.' },
+      // no country names on this page: the client names the region in the form
+      { id: 'WAY-REGION', name: 'Capture in your region', line: 'Sites arranged in the countries your model needs. Confirmed per project.' }
     ]
   };
 
@@ -116,6 +118,7 @@
         'What they need': d.task || '—',
         'Hours needed': d.hours || '—',
         'Rights': d.rights || '—',
+        'Region for capture': d.region || '—',
         'Timeline': d.timeline || '—',
         'Sample pack': d.samples ? 'Yes, please send' : '—',
         'Link reference': ref || '—'
