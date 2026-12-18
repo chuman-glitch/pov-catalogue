@@ -70,19 +70,19 @@
       { id: 'IND-22', g: 'field', name: 'Utilities maintenance', tasks: ['Cable stripping, crimping and terminals', 'Continuity testing', 'Pipe fitting and valve replacement'] }
     ],
 
-    // capture devices behind the library. Hours are supplier figures: indicative.
+    // capture setups: totals per category across all our libraries. Categories overlap.
+    // Never list single sources or single devices here: clients see category totals only.
     rigs: [
-      { id: 'RIG-A', kind: 'In the library', name: 'Wide stereo, 162°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1200, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 162° × 102°, per-unit calibration', 'Baseline 60.6 mm', '6-axis IMU 300 Hz, same clock'] },
-      { id: 'RIG-B', kind: 'In the library', name: 'Standard stereo, 120°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1080, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 120° × 85°, per-unit calibration', 'Baseline 62 mm', 'IMU 477 Hz, native MCAP'] },
-      { id: 'RIG-C', kind: 'In the library', name: 'Stereo 112°', hours: '~33,200 h', spec: ['2 × RGB 1920×1080, 30 fps', 'HFOV 112° · VFOV 76°', 'Video only, no IMU', 'All non-household'] },
-      { id: 'RIG-D', kind: 'In the library', name: 'Stereo 155°', hours: '~30,000 h', spec: ['2 × RGB 1920×1200, 30 fps', '155° × 90°', '6-axis IMU 200 Hz', '~28,000 h non-household'] },
-      { id: 'RIG-E', kind: 'In the library', name: 'High-frame-rate stereo', hours: '~30,000 h', spec: ['2 × 1600×1200, 30 or 60 fps', '165° × 130°', 'IMU 400 Hz or 1 kHz'] },
-      { id: 'RIG-F', kind: 'In the library', name: 'Stereo with wrist sEMG', hours: '~20,000 h', spec: ['2 × RGB 1920×1080, 30 fps', '116° × 94°', '9-axis IMU 1 kHz', 'Wrist sEMG and IMU', 'Hand joints and pose'] },
-      { id: 'RIG-G', kind: 'In the library', name: 'Four-fisheye rig', hours: '~10,000 h', spec: ['4 × fisheye 1920×1080, 30 or 60 fps', '190° × 115°', 'IMU 200 or 400 Hz', 'MP4 or MCAP, stereo export', '~7,000 h non-household'] },
-      { id: 'RIG-H', kind: 'In the library', name: 'Wide stereo, long tasks', hours: '~6,900 h', spec: ['2 × RGB 1920×1080, 30 fps', '150° × 80°', 'IMU 200 Hz', 'Long, uninterrupted tasks', '~6,000 h non-household'] },
-      { id: 'RIG-I', kind: 'In the library', name: 'Head-mounted dual fisheye', hours: '~5,100 h', spec: ['2 × fisheye 1600×1300, 30 fps', '164° × 137°', '6-axis IMU 1 kHz', 'Head trajectory and hand keypoints', 'MP4 + CSV + JSON'] },
-      { id: 'RIG-J', kind: 'In the library', name: 'Ultra-wide stereo', hours: '~3,700 h', spec: ['2 × 1600×1300, 30 fps', '165° × 130°', 'IMU 200 Hz'] },
-      { id: 'RIG-K', kind: 'In the library', name: 'Monocular head-mounted', hours: '~130,000 h', spec: ['RGB 640×480, 30 fps', '16-bit depth', 'IMU 200 Hz', 'Settings not yet broken down'] },
+      { id: 'CAT-STEREO', kind: 'In the library', name: 'Stereo', hours: '140,000+ h', spec: ['1600×1200 to 1920×1200 per camera', '30 to 60 fps', 'Field of view 112° to 190°'] },
+      { id: 'CAT-IMU', kind: 'In the library', name: 'Stereo with IMU', hours: '100,000+ h', spec: ['IMU from 200 Hz to 1 kHz', 'Synchronised with the cameras'] },
+      { id: 'CAT-WIDE', kind: 'In the library', name: 'Ultra-wide stereo', hours: '85,000+ h', spec: ['Field of view 150° or wider', 'Fisheye, calibrated'] },
+      { id: 'CAT-IMU1K', kind: 'In the library', name: 'High-rate IMU', hours: '55,000+ h', spec: ['IMU at 1 kHz', 'Stereo video'] },
+      { id: 'CAT-60', kind: 'In the library', name: '60 fps capture', hours: '40,000 h', spec: ['Stereo or four-camera fisheye', 'For fast hand motion'] },
+      { id: 'CAT-HAND', kind: 'In the library', name: 'With hand pose', hours: '29,000+ h', spec: ['Hand joints or keypoints per frame', 'Wrist pose on most sets'] },
+      { id: 'CAT-SEMG', kind: 'In the library', name: 'With wrist sEMG', hours: '~20,000 h', spec: ['Wrist sEMG and wrist IMU', '9-axis head IMU at 1 kHz', 'Hand joints and pose'] },
+      { id: 'CAT-HEAD', kind: 'In the library', name: 'With head trajectory', hours: '~5,000 h', spec: ['Head pose over time', 'Hand keypoints', 'MP4 + CSV + JSON'] },
+      { id: 'CAT-MONO', kind: 'In the library', name: 'Monocular', hours: '~130,000 h', spec: ['Single head-mounted camera', 'Settings not yet broken down'] },
+      { id: 'CAT-DEPTH', kind: 'On request', name: 'With depth', hours: 'on request', spec: ['Head-mounted RGB-D', '16-bit depth'] },
       { id: 'RIG-L', kind: 'Capture to order', name: 'Household depth rig', hours: 'to order', spec: ['Ultra-wide RGB', 'LiDAR depth', '3D hand joints and head trajectory', 'Per-episode report'] },
       { id: 'RIG-M', kind: 'Capture to order', name: 'Workstation rigs', hours: 'to order', spec: ['Head-mounted, wrist or UMI', 'Stereo video, IMU and audio', 'Device state where available'] }
     ],
