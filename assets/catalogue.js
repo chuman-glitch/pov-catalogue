@@ -1,6 +1,7 @@
 /* POV Labs — data catalogue (standalone, not part of the official site)
    Everything in CATALOGUE is public: anyone can read this file. Keep prices, supplier names,
-   device model names and recording locations out of it. Volumes are indicative until confirmed. */
+   device model names and recording locations out of it. Hours are totals across all sources,
+   never per source or per device, and they are indicative (see the internal "Data Catalogue v2"). */
 (function () {
   'use strict';
 
@@ -13,131 +14,62 @@
 
   var CATALOGUE = {
     stats: [
-      ['270,000+ h', 'egocentric video across our libraries'],
-      ['140,000+ h', 'stereo'],
-      ['70,000+ h', 'stereo in work settings, non-household'],
-      ['~130,000 h', 'monocular']
+      ['270,000+ h', 'egocentric video in the library'],
+      ['22', 'industries'],
+      ['157', 'continuous tasks']
     ],
 
-    // how fast custom capture runs. Indicative, scoped per project.
-    capacity: [
-      ['2,000–3,000 h a month', 'from one capture team, head-mounted'],
-      ['Up to ~10,000 h a month', 'with partner teams capturing in parallel'],
-      ['150–200 devices', 'deployed at once, hundreds of hours a day, depending on the task'],
-      ['Your devices', 'capacity follows how many you can supply']
+    // nine setting groups; the industries in each are listed in small type
+    settings: [
+      { id: 'SET-MAKE', name: 'Manufacturing', items: 'Phone accessories and plastics · electronics and lighting · garments and textiles · footwear, toys and household goods · metal fabrication' },
+      { id: 'SET-CRAFT', name: 'Workshops and crafts', items: 'Woodworking and stone carving · paper, knitting and embroidery · print shops and packaging' },
+      { id: 'SET-REPAIR', name: 'Repair', items: 'Automotive and body work · phone, appliance and electromechanical · shoe, leather and umbrella' },
+      { id: 'SET-RETAIL', name: 'Retail', items: 'Supermarket, convenience and pharmacy · fresh food counters · florists and paint stores' },
+      { id: 'SET-FOOD', name: 'Food', items: 'Commercial kitchens · food prep and portioning · street food and bakeries' },
+      { id: 'SET-LOG', name: 'Logistics', items: 'Parcel sorting and courier stations · e-commerce picking and packing · last-mile delivery' },
+      { id: 'SET-SERVICE', name: 'Services', items: 'Hair and beauty · hotel and office cleaning' },
+      { id: 'SET-FIELD', name: 'Field and site work', items: 'Farming and tea picking · construction and fit-out · utilities maintenance' },
+      { id: 'SET-HOME', name: 'Household', items: 'Laundry and cleaning · home kitchen' }
     ],
 
-    // what the library holds, totalled across all sources. Indicative; not a promise of what ships now.
-    // Add a ready-to-ship figure only once the database records it.
-    blocks: [
-      ['Stereo, work settings (non-household)', '70,000+ h'],
-      ['Stereo, settings being classified', '65,000+ h'],
-      ['Monocular, settings being classified', '~130,000 h'],
-      ['Household settings', 'on request'],
-      ['Hours by industry', 'being classified']
+    // four setups only; everything else is a stream or label on top of them
+    setups: [
+      { id: 'SETUP-STEREO', name: 'Stereo, head-mounted', hours: '140,000+ h', note: '1080p to 1200p per camera, 30 to 60 fps, 112° to 190° field of view' },
+      { id: 'SETUP-MONO', name: 'Monocular, head-mounted', hours: '~130,000 h', note: 'Single camera' },
+      { id: 'SETUP-WRIST', name: 'Stereo with wrist sensors', hours: '~20,000 h', note: 'Wrist sEMG and IMU, hand joints' },
+      { id: 'SETUP-DEPTH', name: 'Depth', hours: 'to order', note: 'LiDAR or RGB-D, with 3D hand joints' }
     ],
 
-    groups: [
-      ['all', 'All'], ['make', 'Manufacturing'], ['craft', 'Workshops and crafts'], ['repair', 'Repair'],
-      ['retail', 'Retail'], ['food', 'Food'], ['logistics', 'Logistics'], ['service', 'Services'],
-      ['field', 'Field and site work'], ['home', 'Household']
-    ],
+    streams: ['IMU up to 1 kHz', '3D hand pose', 'Wrist pose', 'Head trajectory', '60 fps', 'Task segmentation', 'Action labels', 'De-identification'],
+    formats: ['HDF5', 'LeRobot v3', 'MCAP', 'Cosmos', 'Your schema'],
 
-    industries: [
-      { id: 'IND-01', g: 'make', name: 'Phone accessory and plastics manufacturing', tasks: ['Back-panel adhesive and component assembly', 'Camera-module assembly with tweezers', 'Trimming and deburring moulded parts', 'Visual inspection, sorting and boxing'] },
-      { id: 'IND-02', g: 'make', name: 'Electronics and lighting assembly', tasks: ['Through-hole PCB insertion and soldering', 'Small-appliance and LED fixture assembly', 'Power-adapter function test and bagging'] },
-      { id: 'IND-03', g: 'make', name: 'Garment and textile manufacturing', tasks: ['Lockstitch and overlock sewing', 'Fabric cutting and pattern marking', 'Heat-sealing seams', 'Thread trimming', 'Folding, sizing and bagging'] },
-      { id: 'IND-04', g: 'make', name: 'Footwear, toys and household goods', tasks: ['Doll assembly and dressing', 'Boxing and case sealing', 'Trimming moulded slippers', 'Pairing and bagging', 'Cutlery wiping and boxing'] },
-      { id: 'IND-05', g: 'make', name: 'Metal fabrication', tasks: ['Frame welding', 'Cutting, drilling, bending and grinding', 'Filler and spray painting'] },
-      { id: 'IND-06', g: 'craft', name: 'Woodworking and stone carving', tasks: ['Sawing and planing', 'Door-frame and panel furniture assembly', 'Rattan weaving', 'Stone engraving and mosaic'] },
-      { id: 'IND-07', g: 'craft', name: 'Crafts, paper and knitting', tasks: ['Paper flowers and lanterns', 'Net weaving and repair', 'Kite making', 'Knitting, crochet and embroidery'] },
-      { id: 'IND-08', g: 'home', name: 'Home laundry and cleaning', tasks: ['Sweeping and mopping', 'Hand and machine washing', 'Hanging, folding and storing clothes'] },
-      { id: 'IND-09', g: 'home', name: 'Home kitchen', tasks: ['Dishwashing', 'Peeling and chopping', 'Home cooking', 'Shelling peanuts, corn and beans'] },
-      { id: 'IND-10', g: 'food', name: 'Commercial kitchens and food prep', tasks: ['Bulk peeling and washing', 'Meat butchery and deboning', 'Dumplings and wontons', 'Wok cooking and plating', 'Fish gutting and scaling', 'Skewering and grilling', 'Dough kneading'] },
-      { id: 'IND-11', g: 'retail', name: 'Supermarket, convenience, pharmacy and fresh retail', tasks: ['Shelf stocking and facing', 'Checkout and store cleaning', 'Price labelling and restocking', 'Poultry and seafood portioning', 'Apparel folding and display'] },
-      { id: 'IND-12', g: 'retail', name: 'Florists and paint stores', tasks: ['Trimming, arranging and wrapping flowers', 'Tinting, mixing and sealing paint'] },
-      { id: 'IND-13', g: 'repair', name: 'Automotive repair, body work and driving', tasks: ['Sanding, masking, filler and primer', 'Polishing and detailing', 'Engine and brake servicing', 'Tyre and wheel work', 'First-person driving and riding'] },
-      { id: 'IND-14', g: 'repair', name: 'Phone, appliance and electromechanical repair', tasks: ['Teardown, screen and battery replacement', 'Board-level soldering', 'Multimeter testing', 'Motorcycle frame welding', 'Engine and clutch repair'] },
-      { id: 'IND-15', g: 'repair', name: 'Shoe, leather and umbrella repair', tasks: ['Resoling, gluing and stitching', 'Umbrella frame repair', 'Zip replacement and belt punching'] },
-      { id: 'IND-16', g: 'logistics', name: 'Parcel sorting and e-commerce warehousing', tasks: ['Barcode scanning in and out', 'Sorting by route', 'Bagging and labelling', 'Loading and last-mile delivery', 'Picking, folding and packing orders'] },
-      { id: 'IND-17', g: 'service', name: 'Hair and beauty', tasks: ['Wash, cut and blow-dry', 'Manicure and gel polish', 'Foot care'] },
-      { id: 'IND-18', g: 'craft', name: 'Print shops and custom packaging', tasks: ['Cutting board, film and card', 'Binding and labelling', 'Screen printing and heat transfer', 'Folding and bagging'] },
-      { id: 'IND-19', g: 'field', name: 'Agriculture and tea picking', tasks: ['Tea-shoot picking', 'Fruit and chilli picking', 'Weeding and thinning'] },
-      { id: 'IND-20', g: 'field', name: 'Construction and interior fit-out', tasks: ['Tiling and plastering', 'Block laying', 'Switch boxes, stripping and wiring'] },
-      { id: 'IND-21', g: 'service', name: 'Hotel and office cleaning', tasks: ['Wiping furniture and glass', 'Floor cleaning', 'Office paper handling and tidying'] },
-      { id: 'IND-22', g: 'field', name: 'Utilities maintenance', tasks: ['Cable stripping, crimping and terminals', 'Continuity testing', 'Pipe fitting and valve replacement'] }
-    ],
-
-    // capture setups: totals per category across all our libraries. Categories overlap.
-    // Never list single sources or single devices here: clients see category totals only.
-    rigs: [
-      { id: 'CAT-STEREO', kind: 'In the library', name: 'Stereo', hours: '140,000+ h', spec: ['1600×1200 to 1920×1200 per camera', '30 to 60 fps', 'Field of view 112° to 190°'] },
-      { id: 'CAT-IMU', kind: 'In the library', name: 'Stereo with IMU', hours: '100,000+ h', spec: ['IMU from 200 Hz to 1 kHz', 'Synchronised with the cameras'] },
-      { id: 'CAT-WIDE', kind: 'In the library', name: 'Ultra-wide stereo', hours: '85,000+ h', spec: ['Field of view 150° or wider', 'Fisheye, calibrated'] },
-      { id: 'CAT-IMU1K', kind: 'In the library', name: 'High-rate IMU', hours: '55,000+ h', spec: ['IMU at 1 kHz', 'Stereo video'] },
-      { id: 'CAT-60', kind: 'In the library', name: '60 fps capture', hours: '40,000 h', spec: ['Stereo or four-camera fisheye', 'For fast hand motion'] },
-      { id: 'CAT-HAND', kind: 'In the library', name: 'With hand pose', hours: '29,000+ h', spec: ['Hand joints or keypoints per frame', 'Wrist pose on most sets'] },
-      { id: 'CAT-SEMG', kind: 'In the library', name: 'With wrist sEMG', hours: '~20,000 h', spec: ['Wrist sEMG and wrist IMU', '9-axis head IMU at 1 kHz', 'Hand joints and pose'] },
-      { id: 'CAT-HEAD', kind: 'In the library', name: 'With head trajectory', hours: '~5,000 h', spec: ['Head pose over time', 'Hand keypoints', 'MP4 + CSV + JSON'] },
-      { id: 'CAT-MONO', kind: 'In the library', name: 'Monocular', hours: '~130,000 h', spec: ['Single head-mounted camera', 'Settings not yet broken down'] },
-      { id: 'CAT-DEPTH', kind: 'On request', name: 'With depth', hours: 'on request', spec: ['Head-mounted RGB-D', '16-bit depth'] },
-      { id: 'RIG-L', kind: 'Capture to order', name: 'Household depth rig', hours: 'to order', spec: ['Ultra-wide RGB', 'LiDAR depth', '3D hand joints and head trajectory', 'Per-episode report'] },
-      { id: 'RIG-M', kind: 'Capture to order', name: 'Workstation rigs', hours: 'to order', spec: ['Head-mounted, wrist or UMI', 'Stereo video, IMU and audio', 'Device state where available'] }
-    ],
-
-    custom: [
-      { id: 'CUS-1', name: 'Custom workstation capture', line: 'Electronics assembly, garment workstations, phone repair, or your own task list. Head-mounted, wrist or UMI.' },
-      { id: 'CUS-2', name: 'Household tasks with depth and hand tracking', line: 'Real homes, one-to-two-minute episodes, captured to your task list.' },
-      { id: 'CUS-3', name: 'Parallel capture at scale', line: 'Up to 150–200 devices at once, ours or yours: hundreds of hours a day, thousands a month, depending on the task.' }
-    ],
-
-    deliverables: ['3D hand skeleton', 'Wrist pose', 'Head trajectory', 'Task segmentation', 'Action labels', 'De-identification', 'HDF5', 'LeRobot v3', 'MCAP', 'Cosmos-ready', 'Your schema']
+    ways: [
+      { id: 'WAY-LIB', name: 'From the library', line: 'Existing footage, filtered to your spec.' },
+      { id: 'WAY-CUSTOM', name: 'Capture to order', line: 'Your tasks, captured in parallel on up to 150–200 devices: 2,000–10,000 h a month. Your devices or ours. Paid pilot first.' }
+    ]
   };
 
   /* ---------------- render ---------------- */
   var picked = {};                 // id -> label
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
   function addBtn(id, label) {
     return '<button type="button" class="cat-add" data-pick="' + id + '" data-label="' + esc(label) + '" aria-pressed="false"><span class="on">Added</span><span class="off">Add</span></button>';
+  }
+  function line(id, name, right, sub) {
+    return '<li class="menu-item"><div class="menu-row"><b>' + esc(name) + '</b><i aria-hidden="true"></i>' +
+      (right ? '<span class="menu-v">' + esc(right) + '</span>' : '') + addBtn(id, name) + '</div>' +
+      (sub ? '<span class="menu-sub">' + esc(sub) + '</span>' : '') + '</li>';
   }
 
   function render() {
     var c = CATALOGUE;
     $('[data-cat-stats]').innerHTML = c.stats.map(function (s) { return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('');
-    $('[data-cat-blocks]').innerHTML = c.blocks.map(function (b) { return '<li><span>' + esc(b[0]) + '</span><b>' + esc(b[1]) + '</b></li>'; }).join('');
-    $('[data-cat-groups]').innerHTML = c.groups.map(function (g, i) {
-      return '<label><input type="radio" name="cat_group" value="' + g[0] + '"' + (i === 0 ? ' checked' : '') + ' /><span>' + g[1] + '</span></label>';
-    }).join('');
-    $('[data-cat-list]').innerHTML = c.industries.map(function (it, i) {
-      return '<li class="cat-row" data-g="' + it.g + '" data-text="' + esc((it.name + ' ' + it.tasks.join(' ')).toLowerCase()) + '">' +
-        '<span class="cat-n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<div class="cat-main"><b>' + esc(it.name) + '</b><span>' + esc(it.tasks.join(' · ')) + '</span></div>' +
-        '<span class="cat-kind">' + (it.g === 'home' ? 'In library · volume on request' : 'In library') + '</span>' +
-        addBtn(it.id, it.name) + '</li>';
-    }).join('');
-    $('[data-cat-rigs]').innerHTML = c.rigs.map(function (r) {
-      return '<li class="rig"><div class="rig-top"><span class="cat-kind">' + r.kind + '</span>' + addBtn(r.id, r.name + ' (device)') + '</div>' +
-        '<b>' + esc(r.name) + '</b><span class="rig-h">' + esc(r.hours) + '</span><ul>' + r.spec.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></li>';
-    }).join('');
-    $('[data-cat-custom]').innerHTML = c.custom.map(function (x) {
-      return '<li class="cat-row cat-row-custom"><div class="cat-main"><b>' + esc(x.name) + '</b><span>' + esc(x.line) + '</span></div><span class="cat-kind">Capture to order</span>' + addBtn(x.id, x.name) + '</li>';
-    }).join('');
-    $('[data-cat-capacity]').innerHTML = c.capacity.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
-    $('[data-cat-deliv]').innerHTML = c.deliverables.map(function (d) { return '<span class="chip">' + esc(d) + '</span>'; }).join('');
-  }
-
-  /* ---------------- filter ---------------- */
-  function filter() {
-    var g = ($('input[name="cat_group"]:checked') || {}).value || 'all';
-    var q = ($('[data-cat-search]').value || '').trim().toLowerCase();
-    var shown = 0;
-    document.querySelectorAll('[data-cat-list] .cat-row').forEach(function (row) {
-      var ok = (g === 'all' || row.dataset.g === g) && (!q || row.dataset.text.indexOf(q) !== -1);
-      row.hidden = !ok; if (ok) shown++;
-    });
-    $('[data-cat-empty]').hidden = shown > 0;
+    $('[data-cat-settings]').innerHTML = c.settings.map(function (x) { return line(x.id, x.name, '', x.items); }).join('');
+    $('[data-cat-setups]').innerHTML = c.setups.map(function (x) { return line(x.id, x.name, x.hours, x.note); }).join('');
+    $('[data-cat-streams]').innerHTML = c.streams.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+    $('[data-cat-formats]').innerHTML = c.formats.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+    $('[data-cat-ways]').innerHTML = c.ways.map(function (x) { return line(x.id, x.name, '', x.line); }).join('');
   }
 
   /* ---------------- selection ---------------- */
@@ -146,7 +78,7 @@
     var box = $('[data-cat-picked]');
     box.innerHTML = ids.length
       ? ids.map(function (id) { return '<li><span>' + esc(picked[id]) + '</span><button type="button" data-unpick="' + id + '" aria-label="Remove ' + esc(picked[id]) + '">×</button></li>'; }).join('')
-      : '<li class="none">Nothing added yet. Add industries, devices or custom capture from the catalogue above, or just describe what you need below.</li>';
+      : '<li class="none">Nothing added yet. Add settings, setups or a way to work from the menu above, or just describe what you need below.</li>';
     document.querySelectorAll('[data-pick]').forEach(function (b) {
       var on = !!picked[b.dataset.pick];
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -180,19 +112,12 @@
         'Company': d.company || '—',
         'Role': d.role || '—',
         'Work email': d.email,
-        'Selected from catalogue': ids.length ? ids.map(function (id) { return id + ' · ' + picked[id]; }).join('\n') : '—',
-        'Task or data needed': d.task || '—',
-        'Environments': d.environments || '—',
-        'Capture devices': d.hardware || '—',
+        'Added from the menu': ids.length ? ids.map(function (id) { return id + ' · ' + picked[id]; }).join('\n') : '—',
+        'What they need': d.task || '—',
         'Hours needed': d.hours || '—',
-        'Tasks or environments (count)': d.count || '—',
-        'Parallel capture matters': d.parallel || '—',
-        'Annotations': d.annotations || '—',
-        'Formats': d.formats || '—',
         'Rights': d.rights || '—',
-        'Sample pack': d.samples ? 'Yes, please send' : '—',
         'Timeline': d.timeline || '—',
-        'Notes': d.notes || '—',
+        'Sample pack': d.samples ? 'Yes, please send' : '—',
         'Link reference': ref || '—'
       };
       var subject = 'Catalogue request · ' + (d.company || d.email);
@@ -253,7 +178,7 @@
   }
 
   function init() {
-    chrome(); render(); paintPicked(); filter(); wireForm();
+    chrome(); render(); paintPicked(); wireForm();
     document.addEventListener('click', function (e) {
       var add = e.target.closest('[data-pick]');
       if (add) {
@@ -264,8 +189,6 @@
       var rm = e.target.closest('[data-unpick]');
       if (rm) { delete picked[rm.dataset.unpick]; paintPicked(); }
     });
-    $('[data-cat-groups]').addEventListener('change', filter);
-    $('[data-cat-search]').addEventListener('input', filter);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

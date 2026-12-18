@@ -44,89 +44,48 @@
   <section class="cat-intro">
     <div class="wrap">
       <p class="kicker">Data catalogue · shared by invitation</p>
-      <h1 class="cat-title">What our library holds, and what we capture to order.</h1>
-      <p class="lede">Browse the library, add what fits, then describe anything custom. We reply by email with availability, samples and a quote. Prices are not listed here.</p>
+      <h1 class="cat-title">Our scope, on one page.</h1>
+      <p class="lede">First-person video of real work, from our library or captured to order. Add what fits and send it: we reply by email with availability, samples and a quote.</p>
       <div class="cat-stats" data-cat-stats></div>
-      <p class="note">Volumes are indicative and confirmed in the quote.</p>
     </div>
   </section>
 
-  <!-- 2 · LIBRARY -->
-  <section class="section cat-sec" id="library">
-    <div class="wrap cat-split">
-      <div>
-        <p class="kicker">Library</p>
-        <h2 class="display-s">What the library holds</h2>
-        <p class="cat-sub">First-person video of real work, totalled across our libraries. We are classifying hours by industry across the whole library. Ask for the industries you need; availability, delivery time and samples are confirmed in the quote.</p>
-      </div>
-      <ul class="cat-blocks" data-cat-blocks></ul>
-    </div>
-  </section>
-
-  <!-- 3 · INDEX BY INDUSTRY -->
-  <section class="section cat-sec" id="index">
+  <!-- 2 · THE MENU -->
+  <section class="section cat-sec" id="menu">
     <div class="wrap">
-      <p class="kicker">Index · by industry</p>
-      <div class="cat-head">
-        <h2 class="display-s">22 industries, 157 tasks</h2>
-        <label class="cat-search"><span class="visually-hidden">Search tasks</span><input type="search" data-cat-search placeholder="Search a task, e.g. soldering, folding" /></label>
+      <div class="menu">
+        <div class="menu-col">
+          <h2 class="menu-h"><span>Settings</span><small>9 groups · 22 industries · 157 tasks</small></h2>
+          <ul class="menu-list" data-cat-settings></ul>
+        </div>
+        <div class="menu-col">
+          <h2 class="menu-h"><span>Capture setups</span><small>hours in the library</small></h2>
+          <ul class="menu-list" data-cat-setups></ul>
+
+          <h2 class="menu-h menu-h-sub"><span>Streams and labels</span></h2>
+          <div class="menu-chips" data-cat-streams></div>
+
+          <h2 class="menu-h menu-h-sub"><span>Formats</span></h2>
+          <div class="menu-chips" data-cat-formats></div>
+
+          <h2 class="menu-h menu-h-sub"><span>Ways to work</span></h2>
+          <ul class="menu-ways" data-cat-ways></ul>
+        </div>
       </div>
-      <div class="seg cat-groups" data-cat-groups role="radiogroup" aria-label="Filter by industry group"></div>
-      <ol class="cat-list" data-cat-list></ol>
-      <p class="cat-empty" data-cat-empty hidden>No match in the library. Describe it in the custom spec below: we capture to order.</p>
+      <p class="note menu-note">Hours are indicative, totalled across our libraries. Availability, delivery time and samples are confirmed in the quote. Prices are not listed here.</p>
     </div>
   </section>
 
-  <!-- 4 · DEVICES -->
-  <section class="section cat-sec" id="devices">
-    <div class="wrap">
-      <p class="kicker">Index · capture setup</p>
-      <div class="cat-head">
-        <h2 class="display-s">By capture setup</h2>
-        <p class="cat-sub">Totals across our libraries, indicative. Categories overlap: an hour of stereo with IMU and hand pose counts in all three. For custom capture, use your own devices or we arrange them.</p>
-      </div>
-      <ul class="rig-grid" data-cat-rigs></ul>
-    </div>
-  </section>
-
-  <!-- 5 · CAPTURE TO ORDER -->
-  <section class="section cat-sec" id="custom">
-    <div class="wrap">
-      <p class="kicker">Capture to order</p>
-      <div class="cat-head">
-        <h2 class="display-s">When the library doesn't have it</h2>
-        <p class="cat-sub">Paid pilot first, then scale on accepted hours. Exclusive terms where possible.</p>
-      </div>
-      <ul class="cat-list" data-cat-custom></ul>
-      <div class="cat-cap"><span class="cat-kind">Capacity and timing · indicative, scoped per project</span><div class="cat-cap-grid" data-cat-capacity></div></div>
-      <div class="cat-deliv"><span class="cat-kind">Deliverables and formats</span><div data-cat-deliv></div></div>
-    </div>
-  </section>
-
-  <!-- 6 · REQUEST: selection, custom spec, contact -->
+  <!-- 3 · REQUEST -->
   <section class="section cat-sec" id="request">
     <div class="wrap">
-      <p class="kicker">Your request</p>
       <div class="cat-head">
-        <h2 class="display-s">Add your spec and send it</h2>
+        <h2 class="display-s">Send your request</h2>
         <p class="cat-sub">A work email is required. We reply to it with availability, samples and a quote.</p>
       </div>
       <form class="form cat-form" id="cat-form" novalidate>
-        <div class="field field-top"><span>Added from the catalogue</span><ul class="cat-picked" data-cat-picked></ul></div>
-        <label class="field field-full"><span>Task or data you need</span><textarea id="c-task" name="task" placeholder="The task, what the model gets wrong today, anything the library above doesn't cover"></textarea></label>
-        <div class="form-row">
-          <label class="field"><span>Environments</span><input id="c-env" name="environments" placeholder="e.g. assembly line, commercial kitchen" /></label>
-          <label class="field"><span>Tasks or environments, how many</span><input id="c-count" name="count" inputmode="numeric" placeholder="e.g. 12 tasks in 3 settings" /></label>
-        </div>
-        <fieldset class="field">
-          <legend>Capture devices</legend>
-          <div class="seg">
-            <label><input type="radio" name="hardware" value="We supply our devices" /><span>We supply our devices</span></label>
-            <label><input type="radio" name="hardware" value="Arrange devices for us" /><span>Arrange them for us</span></label>
-            <label><input type="radio" name="hardware" value="Library data only" /><span>Library data only</span></label>
-            <label><input type="radio" name="hardware" value="Not sure" checked /><span>Not sure</span></label>
-          </div>
-        </fieldset>
+        <div class="field field-top"><span>Added from the menu</span><ul class="cat-picked" data-cat-picked></ul></div>
+        <label class="field field-full"><span>What you need</span><textarea id="c-task" name="task" placeholder="Tasks and settings, sensors and labels, formats, anything the menu doesn't cover"></textarea></label>
         <div class="form-row">
           <fieldset class="field">
             <legend>Hours needed</legend>
@@ -135,59 +94,23 @@
               <label><input type="radio" name="hours" value="100 to 500 h" /><span>100–500 h</span></label>
               <label><input type="radio" name="hours" value="500 to 2,000 h" /><span>500–2,000 h</span></label>
               <label><input type="radio" name="hours" value="2,000 h or more" /><span>2,000 h +</span></label>
-              <label><input type="radio" name="hours" value="Not sure" checked /><span>Not sure</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="field">
-            <legend>Parallel capture matters</legend>
-            <div class="seg">
-              <label><input type="radio" name="parallel" value="Yes" /><span>Yes</span></label>
-              <label><input type="radio" name="parallel" value="No" /><span>No</span></label>
-              <label><input type="radio" name="parallel" value="Not sure" checked /><span>Not sure</span></label>
-            </div>
-          </fieldset>
-        </div>
-        <fieldset class="field">
-          <legend>Annotations</legend>
-          <div class="seg">
-            <label><input type="checkbox" name="annotations" value="3D hand skeleton" /><span>3D hand skeleton</span></label>
-            <label><input type="checkbox" name="annotations" value="Wrist pose" /><span>Wrist pose</span></label>
-            <label><input type="checkbox" name="annotations" value="Head trajectory" /><span>Head trajectory</span></label>
-            <label><input type="checkbox" name="annotations" value="Task segmentation" /><span>Task segmentation</span></label>
-            <label><input type="checkbox" name="annotations" value="Action labels" /><span>Action labels</span></label>
-            <label><input type="checkbox" name="annotations" value="Depth" /><span>Depth</span></label>
-            <label><input type="checkbox" name="annotations" value="De-identification" /><span>De-identification</span></label>
-          </div>
-        </fieldset>
-        <div class="form-row">
-          <fieldset class="field">
-            <legend>Formats</legend>
-            <div class="seg">
-              <label><input type="checkbox" name="formats" value="HDF5" /><span>HDF5</span></label>
-              <label><input type="checkbox" name="formats" value="LeRobot v3" /><span>LeRobot v3</span></label>
-              <label><input type="checkbox" name="formats" value="MCAP" /><span>MCAP</span></label>
-              <label><input type="checkbox" name="formats" value="Cosmos" /><span>Cosmos</span></label>
-              <label><input type="checkbox" name="formats" value="Own schema" /><span>Our schema</span></label>
             </div>
           </fieldset>
           <fieldset class="field">
             <legend>Rights</legend>
             <div class="seg">
               <label><input type="radio" name="rights" value="Non-exclusive" /><span>Non-exclusive</span></label>
-              <label><input type="radio" name="rights" value="Time-limited exclusive, where possible" /><span>Time-limited exclusive</span></label>
-              <label><input type="radio" name="rights" value="Buyout, where possible" /><span>Buyout</span></label>
-              <label><input type="radio" name="rights" value="Lower price with a resale window" /><span>Lower price + resale window</span></label>
+              <label><input type="radio" name="rights" value="Exclusive, where possible" /><span>Exclusive</span></label>
               <label><input type="radio" name="rights" value="Open" checked /><span>Open</span></label>
             </div>
           </fieldset>
         </div>
-        <fieldset class="field">
-          <legend>Samples</legend>
-          <div class="seg"><label><input type="checkbox" name="samples" value="yes" /><span>Send me the sample pack</span></label></div>
-        </fieldset>
         <div class="form-row">
           <label class="field"><span>Timeline</span><input id="c-timeline" name="timeline" placeholder="e.g. pilot this quarter" /></label>
-          <label class="field"><span>Notes</span><input id="c-notes" name="notes" placeholder="Anything else" /></label>
+          <fieldset class="field">
+            <legend>Samples</legend>
+            <div class="seg"><label><input type="checkbox" name="samples" value="yes" /><span>Send me the sample pack</span></label></div>
+          </fieldset>
         </div>
         <div class="form-row">
           <label class="field"><span>Name</span><input id="c-name" name="name" autocomplete="name" /></label>
