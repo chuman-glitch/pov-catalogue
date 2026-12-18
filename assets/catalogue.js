@@ -70,15 +70,21 @@
       { id: 'IND-22', g: 'field', name: 'Utilities maintenance', tasks: ['Cable stripping, crimping and terminals', 'Continuity testing', 'Pipe fitting and valve replacement'] }
     ],
 
+    // capture devices behind the library. Hours are supplier figures: indicative.
     rigs: [
-      { id: 'RIG-A', kind: 'In the library', name: 'Wide stereo', spec: ['2 × RGB 1920×1200, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 162° × 102°, per-unit calibration', 'Baseline 60.6 mm', '6-axis IMU, 300 Hz, same clock'] },
-      { id: 'RIG-B', kind: 'In the library', name: 'Standard stereo', spec: ['2 × RGB 1920×1080, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 120° × 85°, per-unit calibration', 'Baseline 62 mm', 'IMU 477 Hz, native MCAP'] },
-      { id: 'RIG-C', kind: 'In the library', name: 'Stereo with wrist sensors', spec: ['Stereo 1920×1080, 30 fps', 'IMU 1 kHz', 'Hand joints and pose', 'Wrist IMU and sEMG'] },
-      { id: 'RIG-D', kind: 'In the library', name: 'Four-fisheye rig', spec: ['4 × fisheye 1920×1080, 30 or 60 fps', 'IMU 200 or 400 Hz', 'Stereo export'] },
-      { id: 'RIG-E', kind: 'In the library', name: 'High-frame-rate stereo', spec: ['Stereo 1600×1200, 30 or 60 fps', 'IMU 400 Hz or 1 kHz', 'Head trajectory and hand keypoints on some sets'] },
-      { id: 'RIG-F', kind: 'In the library', name: 'Head-mounted RGB-D', spec: ['RGB 640×480, 30 fps', '16-bit depth', 'IMU 200 Hz'] },
-      { id: 'RIG-G', kind: 'Capture to order', name: 'Household depth rig', spec: ['Ultra-wide RGB', 'LiDAR depth', '3D hand joints and head trajectory', 'Per-episode report'] },
-      { id: 'RIG-H', kind: 'Capture to order', name: 'Workstation rigs', spec: ['Head-mounted, wrist or UMI', 'Stereo video, IMU and audio', 'Device state where available'] }
+      { id: 'RIG-A', kind: 'In the library', name: 'Wide stereo, 162°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1200, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 162° × 102°, per-unit calibration', 'Baseline 60.6 mm', '6-axis IMU 300 Hz, same clock'] },
+      { id: 'RIG-B', kind: 'In the library', name: 'Standard stereo, 120°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1080, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 120° × 85°, per-unit calibration', 'Baseline 62 mm', 'IMU 477 Hz, native MCAP'] },
+      { id: 'RIG-C', kind: 'In the library', name: 'Stereo 112°', hours: '~33,200 h', spec: ['2 × RGB 1920×1080, 30 fps', 'HFOV 112° · VFOV 76°', 'Video only, no IMU', 'All non-household'] },
+      { id: 'RIG-D', kind: 'In the library', name: 'Stereo 155°', hours: '~30,000 h', spec: ['2 × RGB 1920×1200, 30 fps', '155° × 90°', '6-axis IMU 200 Hz', '~28,000 h non-household'] },
+      { id: 'RIG-E', kind: 'In the library', name: 'High-frame-rate stereo', hours: '~30,000 h', spec: ['2 × 1600×1200, 30 or 60 fps', '165° × 130°', 'IMU 400 Hz or 1 kHz'] },
+      { id: 'RIG-F', kind: 'In the library', name: 'Stereo with wrist sEMG', hours: '~20,000 h', spec: ['2 × RGB 1920×1080, 30 fps', '116° × 94°', '9-axis IMU 1 kHz', 'Wrist sEMG and IMU', 'Hand joints and pose'] },
+      { id: 'RIG-G', kind: 'In the library', name: 'Four-fisheye rig', hours: '~10,000 h', spec: ['4 × fisheye 1920×1080, 30 or 60 fps', '190° × 115°', 'IMU 200 or 400 Hz', 'MP4 or MCAP, stereo export', '~7,000 h non-household'] },
+      { id: 'RIG-H', kind: 'In the library', name: 'Wide stereo, long tasks', hours: '~6,900 h', spec: ['2 × RGB 1920×1080, 30 fps', '150° × 80°', 'IMU 200 Hz', 'Long, uninterrupted tasks', '~6,000 h non-household'] },
+      { id: 'RIG-I', kind: 'In the library', name: 'Head-mounted dual fisheye', hours: '~5,100 h', spec: ['2 × fisheye 1600×1300, 30 fps', '164° × 137°', '6-axis IMU 1 kHz', 'Head trajectory and hand keypoints', 'MP4 + CSV + JSON'] },
+      { id: 'RIG-J', kind: 'In the library', name: 'Ultra-wide stereo', hours: '~3,700 h', spec: ['2 × 1600×1300, 30 fps', '165° × 130°', 'IMU 200 Hz'] },
+      { id: 'RIG-K', kind: 'In the library', name: 'Head-mounted RGB-D', hours: 'on request', spec: ['RGB 640×480, 30 fps', '16-bit depth', 'IMU 200 Hz'] },
+      { id: 'RIG-L', kind: 'Capture to order', name: 'Household depth rig', hours: 'to order', spec: ['Ultra-wide RGB', 'LiDAR depth', '3D hand joints and head trajectory', 'Per-episode report'] },
+      { id: 'RIG-M', kind: 'Capture to order', name: 'Workstation rigs', hours: 'to order', spec: ['Head-mounted, wrist or UMI', 'Stereo video, IMU and audio', 'Device state where available'] }
     ],
 
     custom: [
@@ -115,7 +121,7 @@
     }).join('');
     $('[data-cat-rigs]').innerHTML = c.rigs.map(function (r) {
       return '<li class="rig"><div class="rig-top"><span class="cat-kind">' + r.kind + '</span>' + addBtn(r.id, r.name + ' (device)') + '</div>' +
-        '<b>' + esc(r.name) + '</b><ul>' + r.spec.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></li>';
+        '<b>' + esc(r.name) + '</b><span class="rig-h">' + esc(r.hours) + '</span><ul>' + r.spec.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></li>';
     }).join('');
     $('[data-cat-custom]').innerHTML = c.custom.map(function (x) {
       return '<li class="cat-row cat-row-custom"><div class="cat-main"><b>' + esc(x.name) + '</b><span>' + esc(x.line) + '</span></div><span class="cat-kind">Capture to order</span>' + addBtn(x.id, x.name) + '</li>';
