@@ -14,9 +14,9 @@
   var CATALOGUE = {
     stats: [
       ['270,000+ h', 'egocentric video across our libraries'],
-      ['140,000+ h', 'of it stereo'],
-      ['70,000+ h', 'stereo, non-household'],
-      ['~1,000 h', 'verified and ready to ship now']
+      ['140,000+ h', 'stereo'],
+      ['70,000+ h', 'stereo in work settings, non-household'],
+      ['~130,000 h', 'monocular']
     ],
 
     // how fast custom capture runs. Indicative, scoped per project.
@@ -27,16 +27,13 @@
       ['Your devices', 'capacity follows how many you can supply']
     ],
 
-    // the largest ready-to-ship blocks (non-household, stereo). Indicative, confirmed in the quote.
+    // what is in stock, totalled across the whole library. Indicative.
     blocks: [
-      ['Industrial production-line assembly', '~300 h'],
-      ['Workshop and craft manufacturing', '~190 h'],
-      ['Retail shelf stocking', '~125 h'],
-      ['Electronics, appliance and phone repair', '~120 h'],
-      ['Automotive repair and maintenance', '~100 h'],
-      ['Commercial kitchen preparation', '~95 h'],
-      ['Warehouse logistics and parcel sorting', '~70 h'],
-      ['Long tail: hair and beauty, farm picking, pharmacy, fit-out, hotel cleaning', 'on request']
+      ['Stereo, work settings (non-household)', '70,000+ h'],
+      ['Stereo, settings being classified', '65,000+ h'],
+      ['Monocular, settings being classified', '~130,000 h'],
+      ['Household settings', 'on request'],
+      ['Hours by industry', 'being classified']
     ],
 
     groups: [
