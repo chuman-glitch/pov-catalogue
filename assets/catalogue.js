@@ -13,7 +13,7 @@
 
   var CATALOGUE = {
     stats: [
-      ['140,000+ h', 'egocentric video across our libraries'],
+      ['250,000+ h', 'egocentric video across our libraries'],
       ['70,000+ h', 'of it non-household'],
       ['~1,000 h', 'verified and ready to ship now'],
       ['22 · 157', 'industries · continuous tasks']
@@ -72,12 +72,12 @@
 
     // capture devices behind the library. Hours are supplier figures: indicative.
     rigs: [
+      { id: 'RIG-F', kind: 'In the library', name: 'Monocular with wrist sEMG', hours: '~130,000 h', spec: ['RGB 1920×1080, 30 fps', '116° × 94°', '9-axis IMU 1 kHz', 'Wrist sEMG and IMU', 'Hand joints and pose', 'Settings not yet broken down'] },
       { id: 'RIG-A', kind: 'In the library', name: 'Wide stereo, 162°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1200, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 162° × 102°, per-unit calibration', 'Baseline 60.6 mm', '6-axis IMU 300 Hz, same clock'] },
       { id: 'RIG-B', kind: 'In the library', name: 'Standard stereo, 120°', hours: 'part of ~4,000 h', spec: ['2 × RGB 1920×1080, 30 fps', 'Global shutter, hardware-synced', 'Fisheye 120° × 85°, per-unit calibration', 'Baseline 62 mm', 'IMU 477 Hz, native MCAP'] },
       { id: 'RIG-C', kind: 'In the library', name: 'Stereo 112°', hours: '~33,200 h', spec: ['2 × RGB 1920×1080, 30 fps', 'HFOV 112° · VFOV 76°', 'Video only, no IMU', 'All non-household'] },
       { id: 'RIG-D', kind: 'In the library', name: 'Stereo 155°', hours: '~30,000 h', spec: ['2 × RGB 1920×1200, 30 fps', '155° × 90°', '6-axis IMU 200 Hz', '~28,000 h non-household'] },
       { id: 'RIG-E', kind: 'In the library', name: 'High-frame-rate stereo', hours: '~30,000 h', spec: ['2 × 1600×1200, 30 or 60 fps', '165° × 130°', 'IMU 400 Hz or 1 kHz'] },
-      { id: 'RIG-F', kind: 'In the library', name: 'Stereo with wrist sEMG', hours: '~20,000 h', spec: ['2 × RGB 1920×1080, 30 fps', '116° × 94°', '9-axis IMU 1 kHz', 'Wrist sEMG and IMU', 'Hand joints and pose'] },
       { id: 'RIG-G', kind: 'In the library', name: 'Four-fisheye rig', hours: '~10,000 h', spec: ['4 × fisheye 1920×1080, 30 or 60 fps', '190° × 115°', 'IMU 200 or 400 Hz', 'MP4 or MCAP, stereo export', '~7,000 h non-household'] },
       { id: 'RIG-H', kind: 'In the library', name: 'Wide stereo, long tasks', hours: '~6,900 h', spec: ['2 × RGB 1920×1080, 30 fps', '150° × 80°', 'IMU 200 Hz', 'Long, uninterrupted tasks', '~6,000 h non-household'] },
       { id: 'RIG-I', kind: 'In the library', name: 'Head-mounted dual fisheye', hours: '~5,100 h', spec: ['2 × fisheye 1600×1300, 30 fps', '164° × 137°', '6-axis IMU 1 kHz', 'Head trajectory and hand keypoints', 'MP4 + CSV + JSON'] },
