@@ -13,10 +13,18 @@
 
   var CATALOGUE = {
     stats: [
-      ['4,000+ h', 'stereo egocentric library'],
-      ['~1,000 h', 'non-household, ready to ship'],
-      ['22', 'industries'],
-      ['157', 'continuous tasks']
+      ['140,000+ h', 'egocentric video across our libraries'],
+      ['70,000+ h', 'of it non-household'],
+      ['~1,000 h', 'verified and ready to ship now'],
+      ['22 · 157', 'industries · continuous tasks']
+    ],
+
+    // how fast custom capture runs. Indicative, scoped per project.
+    capacity: [
+      ['2,000–3,000 h a month', 'from one capture team, head-mounted'],
+      ['Up to ~10,000 h a month', 'with partner teams capturing in parallel'],
+      ['150–200 devices', 'deployed at once, hundreds of hours a day, depending on the task'],
+      ['Your devices', 'capacity follows how many you can supply']
     ],
 
     // the largest ready-to-ship blocks (non-household, stereo). Indicative, confirmed in the quote.
@@ -76,7 +84,7 @@
     custom: [
       { id: 'CUS-1', name: 'Custom workstation capture', line: 'Electronics assembly, garment workstations, phone repair, or your own task list. Head-mounted, wrist or UMI.' },
       { id: 'CUS-2', name: 'Household tasks with depth and hand tracking', line: 'Real homes, one-to-two-minute episodes, captured to your task list.' },
-      { id: 'CUS-3', name: 'Parallel capture at scale', line: 'Many devices running at once, ours or yours. Daily volume is quoted per task.' }
+      { id: 'CUS-3', name: 'Parallel capture at scale', line: 'Up to 150–200 devices at once, ours or yours: hundreds of hours a day, thousands a month, depending on the task.' }
     ],
 
     deliverables: ['3D hand skeleton', 'Wrist pose', 'Head trajectory', 'Task segmentation', 'Action labels', 'De-identification', 'HDF5', 'LeRobot v3', 'MCAP', 'Cosmos-ready', 'Your schema']
@@ -112,6 +120,7 @@
     $('[data-cat-custom]').innerHTML = c.custom.map(function (x) {
       return '<li class="cat-row cat-row-custom"><div class="cat-main"><b>' + esc(x.name) + '</b><span>' + esc(x.line) + '</span></div><span class="cat-kind">Capture to order</span>' + addBtn(x.id, x.name) + '</li>';
     }).join('');
+    $('[data-cat-capacity]').innerHTML = c.capacity.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
     $('[data-cat-deliv]').innerHTML = c.deliverables.map(function (d) { return '<span class="chip">' + esc(d) + '</span>'; }).join('');
   }
 
@@ -177,6 +186,7 @@
         'Annotations': d.annotations || '—',
         'Formats': d.formats || '—',
         'Rights': d.rights || '—',
+        'Sample pack': d.samples ? 'Yes, please send' : '—',
         'Timeline': d.timeline || '—',
         'Notes': d.notes || '—',
         'Link reference': ref || '—'

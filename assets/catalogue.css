@@ -93,3 +93,17 @@
 
 .cat-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--btn-fg); color: var(--btn-bg); font: 600 11px/1 var(--mono); }
 .cat-badge[hidden] { display: none; }
+
+/* capacity and timing */
+.cat-cap { display: grid; gap: 12px; margin-top: 30px; }
+.cat-cap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.cat-cap-grid > div { display: grid; gap: 6px; padding: 16px 18px 0 0; }
+.cat-cap-grid > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.cat-cap-grid b { font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+.cat-cap-grid span { color: var(--graphite); font-size: 14px; }
+@media (max-width: 860px) {
+  .cat-cap-grid { grid-template-columns: 1fr 1fr; }
+  .cat-cap-grid > div { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
+  .cat-cap-grid > div + div { padding-left: 0; border-left: 0; }
+  .cat-cap-grid > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+}
