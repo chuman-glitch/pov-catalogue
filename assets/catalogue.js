@@ -16,7 +16,9 @@
     stats: [
       ['270,000+ h', 'egocentric video in the library'],
       ['22', 'industries'],
-      ['157', 'continuous tasks']
+      ['157', 'continuous tasks'],
+      ['3', 'countries with capture sites'],
+      ['10,000 h', 'a month at full scale, captured to order']
     ],
 
     // nine setting groups; the industries in each are listed in small type
@@ -45,9 +47,9 @@
 
     ways: [
       { id: 'WAY-LIB', name: 'From the library', line: 'Existing footage, filtered to your spec.' },
-      { id: 'WAY-CUSTOM', name: 'Capture to order', line: 'Your tasks, captured in parallel on up to 150–200 devices: 2,000–10,000 h a month. Your devices or ours. Paid pilot first.' },
+      { id: 'WAY-CUSTOM', name: 'Capture to order', line: 'Your tasks, captured in parallel on 150–200 devices, up to 10,000 h a month. Your devices or ours. Paid pilot first.' },
       // no country names on this page: the client names the region in the form
-      { id: 'WAY-REGION', name: 'Capture in your region', line: 'Sites arranged in the countries your model needs. Confirmed per project.' }
+      { id: 'WAY-REGION', name: 'Capture in your region', line: 'Sites running in 3 countries today. Other countries scoped per project.' }
     ]
   };
 
