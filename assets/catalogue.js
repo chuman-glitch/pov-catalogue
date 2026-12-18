@@ -27,7 +27,8 @@
       ['Your devices', 'capacity follows how many you can supply']
     ],
 
-    // what is in stock, totalled across the whole library. Indicative.
+    // what the library holds, totalled across all sources. Indicative; not a promise of what ships now.
+    // Add a ready-to-ship figure only once the database records it.
     blocks: [
       ['Stereo, work settings (non-household)', '70,000+ h'],
       ['Stereo, settings being classified', '65,000+ h'],
